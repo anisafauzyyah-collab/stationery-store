@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stationery Store | Dashboard</title>
+    <script src="js/script.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-logo">
+            <img src="img/logoss.jpeg" alt="Logo Stationery Store">
+            <div>
+                <h2>Stationery Store</h2>
+                <p>Inventory & Sales Management</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigasi -->
+    <nav class="navbar">
+        <a href="index.html" class="active">Dashboard</a>
+        <a href="produk.html">Data Produk</a>
+        <a href="transaksi.html">Transaksi</a>
+        <a href="laporan.html">Laporan</a>
+    </nav>
+
+    <!-- Konten Utama -->
+    <main class="container">
+        <section class="welcome dashboard-welcome">
+            <p class="subtitle">HALO, SELAMAT DATANG!</p>
+            <h1>Dashboard Stationery Store</h1>
+            <p>Kelola produk alat tulis, pantau persediaan, dan lihat aktivitas penjualan toko.</p>
+            <p class="dashboard-date" id="tanggalDashboard"></p>
+        </section>
+
+        <!-- Ringkasan Data -->
+        <section class="dashboard-grid">
+            <article class="dashboard-card">
+                <h3>Total Produk</h3>
+                <p id="jumlahProduk">0</p>
+                <span>Jenis produk terdaftar</span>
+            </article>
+
+            <article class="dashboard-card orange-card">
+                <h3>Total Stok</h3>
+                <p id="jumlahStok">0</p>
+                <span>Seluruh barang tersedia</span>
+            </article>
+
+            <article class="dashboard-card">
+                <h3>Total Transaksi</h3>
+                <p id="jumlahTransaksi">0</p>
+                <span>Transaksi berhasil</span>
+            </article>
+
+            <article class="dashboard-card orange-card">
+                <h3>Total Pendapatan</h3>
+                <p id="jumlahPendapatan">Rp0</p>
+                <span>Akumulasi penjualan</span>
+            </article>
+
+        </section>
+
+        <!-- Informasi Stok -->
+        <section class="dashboard-section">
+            <div class="dashboard-heading">
+                <div>
+                    <h2>Informasi Persediaan</h2>
+                    <p>Pantau produk yang membutuhkan penambahan stok.</p>
+                </div>
+
+                <a href="produk.html" class="dashboard-link">Lihat Produk</a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="transaction-table">
+
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Produk</th>
+                            <th>Harga</th>
+                            <th>Stok</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelStok">
+                        <tr>
+                            <td colspan="5">Memuat data produk...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Transaksi Terbaru -->
+        <section class="dashboard-section">
+            <div class="dashboard-heading">
+                <div>
+                    <h2>Transaksi Terbaru</h2>
+                    <p>Ringkasan aktivitas penjualan terakhir.</p>
+                </div>
+
+                <a href="laporan.html" class="dashboard-link">Lihat Laporan</a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="transaction-table">
+
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Tanggal</th>
+                            <th>Pelanggan</th>
+                            <th>Total Pembayaran</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelTransaksiTerbaru">
+                        <tr>
+                            <td colspan="4">Belum ada transaksi.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Akses Cepat -->
+        <section class="dashboard-section">
+            <h2>Akses Cepat</h2>
+            <div class="quick-access">
+                <a href="produk.html" class="quick-card">
+                    <h3>Data Produk</h3>
+                    <p>Tambah, edit, hapus, dan cari produk.</p>
+                </a>
+
+                <a href="transaksi.html" class="quick-card">
+                    <h3>Transaksi Penjualan</h3>
+                    <p>Catat pembelian dan proses pembayaran.</p>
+                </a>
+
+                <a href="laporan.html" class="quick-card">
+                    <h3>Laporan Penjualan</h3>
+                    <p>Lihat riwayat dan pendapatan toko.</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Stationery Store. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

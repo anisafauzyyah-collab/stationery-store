@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Penjualan | Stationery Store</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/laporan.js" defer></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-logo">
+            <img src="img/logoss.jpeg" alt="Logo Stationery Store">
+            <div>
+                <h2>Stationery Store</h2>
+                <p>Inventory & Sales Management</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigasi -->
+    <nav class="navbar">
+        <a href="index.html">Dashboard</a>
+        <a href="produk.html">Data Produk</a>
+        <a href="transaksi.html">Transaksi</a>
+        <a href="laporan.html" class="active">Laporan</a>
+    </nav>
+
+    <!-- Konten Utama -->
+    <main class="report-container">
+
+        <!-- Judul -->
+        <section class="report-heading">
+            <span>LAPORAN PENJUALAN</span>
+            <h1>Laporan Penjualan Stationery Store</h1>
+            <p>Pantau hasil penjualan, pendapatan, dan riwayat transaksi Stationery Store.</p>
+        </section>
+
+        <!-- Ringkasan -->
+        <section class="report-stats">
+
+            <article class="report-stat blue-stat">
+                <p>Total Transaksi</p>
+                <h2 id="totalTransaksi">0</h2>
+                <small>Transaksi tercatat</small>
+            </article>
+
+            <article class="report-stat orange-stat">
+                <p>Total Pendapatan</p>
+                <h2 id="totalPendapatan">Rp0</h2>
+                <small>Akumulasi penjualan</small>
+            </article>
+
+            <article class="report-stat cream-stat">
+                <p>Produk Terjual</p>
+                <h2 id="totalProdukTerjual">0</h2>
+                <small>Total barang terjual</small>
+            </article>
+
+            <article class="report-stat blue-light-stat">
+                <p>Rata-rata Transaksi</p>
+                <h2 id="rataTransaksi">Rp0</h2>
+                <small>Rata-rata pembayaran</small>
+            </article>
+        </section>
+
+        <!-- Filter Laporan -->
+        <section class="report-card">
+
+            <div class="report-card-heading">
+                <div>
+                    <h2>Filter Laporan</h2>
+                    <p>Pilih periode laporan yang ingin ditampilkan.</p>
+                </div>
+            </div>
+
+            <div class="report-filter">
+
+                <div class="filter-group">
+                    <label for="tanggalMulai">Tanggal Mulai</label>
+                    <input type="date" id="tanggalMulai">
+                </div>
+
+                <div class="filter-group">
+                    <label for="tanggalAkhir">Tanggal Akhir</label>
+                    <input type="date" id="tanggalAkhir">
+                </div>
+
+                <button type="button" id="btnFilter" class="btn-primary">Tampilkan</button>
+                <button type="button" id="btnReset" class="btn-secondary">Reset</button>
+            </div>
+        </section>
+
+        <!-- Riwayat Penjualan -->
+        <section class="report-card">
+
+            <div class="report-card-heading">
+                <div>
+                    <h2>Riwayat Penjualan</h2>
+                    <p>Daftar transaksi penjualan yang telah dilakukan.</p>
+                </div>
+
+                <button type="button" id="btnCetak" class="btn-orange"> Cetak Laporan</button>
+            </div>
+
+            <div class="report-search">
+                <input type="text" id="searchLaporan" placeholder="Cari nama pelanggan atau produk...">
+            </div>
+
+            <div class="report-table-wrapper">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Tanggal</th>
+                            <th>Waktu</th>
+                            <th>Pelanggan</th>
+                            <th>Produk</th>
+                            <th>Jumlah</th>
+                            <th>Total Pembayaran</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="laporanTable">
+                        <tr>
+                            <td colspan="7">Belum ada data transaksi.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p id="jumlahDataLaporan" class="report-data-count">Menampilkan 0 transaksi</p>
+        </section>
+
+        <!-- Informasi -->
+        <section class="report-note">
+            <h3>Informasi Laporan</h3>
+            <p>Laporan ini dibuat berdasarkan data transaksi penjualan yang tersimpan pada sistem Stationery Store. Data akan diperbarui secara otomatis setiap kali transaksi baru berhasil dilakukan.</p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Stationery Store. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

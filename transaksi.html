@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi | Stationery Store</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/transaksi.js" defer></script>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-logo">
+            <img src="img/logoss.jpeg" alt="Logo Stationery Store">
+            <div>
+                <h2>Stationery Store</h2>
+                <p>Inventory & Sales Management</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGASI -->
+    <nav class="navbar">
+        <a href="index.html">Dashboard</a>
+        <a href="produk.html">Data Produk</a>
+        <a href="transaksi.html" class="active">Transaksi</a>
+        <a href="laporan.html">Laporan</a>
+    </nav>
+
+    <!-- KONTEN UTAMA -->
+    <main class="transaction-container">
+
+        <!-- JUDUL -->
+        <section class="transaction-welcome">
+            <span>TRANSAKSI PENJUALAN</span>
+            <h1>Transaksi Stationery Store</h1>
+            <p>Catat transaksi penjualan alat tulis dan pantau riwayat pembelian pelanggan.</p>
+        </section>
+
+        <!-- JAM DAN TANGGAL -->
+        <section class="datetime-card">
+            <div>
+                <h3>Tanggal dan Waktu Sekarang</h3>
+                <p id="tanggalSekarang">Memuat tanggal...</p>
+            </div>
+
+            <div class="clock">
+                <h2 id="jamSekarang">00:00:00</h2>
+                <small>WIB</small>
+            </div>
+        </section>
+
+        <!-- RINGKASAN TRANSAKSI -->
+        <section class="transaction-summary">
+            <article class="transaction-stat-card stat-blue">
+                <p>Total Transaksi</p>
+                <h2 id="totalTransaksi">0</h2>
+                <small>Transaksi tercatat</small>
+            </article>
+
+            <article class="transaction-stat-card stat-orange">
+                <p>Total Pendapatan</p>
+                <h2 id="totalPendapatan">Rp0</h2>
+                <small>Akumulasi penjualan</small>
+            </article>
+
+            <article class="transaction-stat-card stat-cream">
+                <p>Transaksi Hari Ini</p>
+                <h2 id="transaksiHariIni">0</h2>
+                <small>Transaksi berhasil</small>
+            </article>
+        </section>
+
+        <!-- FORM TRANSAKSI -->
+        <section class="transaction-panel">
+            <h2>Buat Transaksi Baru</h2>
+            <p class="panel-description">Masukkan informasi pembelian pelanggan.</p>
+            <form id="formTransaksi">
+                <div class="transaction-form-grid">
+                    <div class="form-group">
+                        <label for="namaPelanggan">Nama Pelanggan</label>
+                        <input type="text" id="namaPelanggan" placeholder="Masukkan nama pelanggan" required minlength="2">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pilihProduk">Pilih Produk</label>
+
+                        <select id="pilihProduk" required>
+                            <option value="">-- Pilih Produk --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jumlahBeli">Jumlah Pembelian</label>
+                        <input type="number" id="jumlahBeli" placeholder="Masukkan jumlah" min="1" step="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Harga Satuan</label>
+                        <div class="readonly-field" id="hargaProduk">Rp0</div>
+                    </div>
+                </div>
+
+                <!-- TOTAL PEMBAYARAN -->
+                <div class="transaction-total">
+                    <div>
+                        <span>Total Pembayaran</span>
+                        <h2 id="totalPembayaran">Rp0</h2>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-save-transaction">Simpan Transaksi</button>
+                <p id="pesanTransaksi" class="transaction-message" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- RIWAYAT TRANSAKSI -->
+        <section class="transaction-panel">
+            <h2>Riwayat Transaksi</h2>
+            <p class="panel-description">Daftar seluruh transaksi penjualan Stationery Store.</p>
+            <input type="text" id="searchTransaksi" class="search-transaction" placeholder="Cari nama pelanggan atau produk...">
+            <div class="table-responsive">
+                <table class="transaction-table">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Tanggal</th>
+                            <th>Waktu</th>
+                            <th>Pelanggan</th>
+                            <th>Produk</th>
+                            <th>Jumlah</th>
+                            <th>Total Pembayaran</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="daftarTransaksi">
+                        <tr>
+                            <td colspan="7">Belum ada transaksi.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Stationery Store. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
